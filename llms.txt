@@ -1,0 +1,47 @@
+# Awesome FLUX 3.1 prompts
+
+> FLUX 3.1 Image prompts, edits and 10-reference recipes from X, each re-run and measured: price, seconds, pixels changed.
+
+Awesome FLUX 3.1 prompts is a curated list of the prompts people shared in the first week of Black Forest Labs' FLUX 3.1 Image (released 2026-12-03), each credited and linked, and each re-run by us on FLUX 3.1 with its price and time. The short version: FLUX 3.1 is the image model to use when an edit must leave the rest of the photo alone (18% of the pixels changed for one sofa recolour, against 98-99% on GPT Image 2.6 and Nano Banana 2.1) and when one picture needs up to 10 references, at $0.02-0.03 an image.
+
+## Facts
+
+- Model: FLUX 3.1 Image by Black Forest Labs, released 2026-12-03, in two modes: Quality and Fast
+- Price on varg (1K / 2K / 4K): Quality $0.03 / $0.06 / $0.28, Fast $0.02 / $0.04 / $0.11 an image; reference images do not change the price
+- Speed on varg, request to file: 5.6-7.7 s for a 1K image, 9.6-12.6 s for an edit, 12.7-19.9 s with three references (BFL's own figure: about 3 s)
+- References: up to 10 images, 20 MB each, called image 1, image 2… in the prompt
+- Edits: a local edit leaves the rest of the picture bit for bit: 18% of the pixels changed for one sofa recolour, against 98-99% on GPT Image 2.6 and Nano Banana 2.1
+- Sizes at 1K: 1:1 1024×1024 · 16:9 1360×768 · 9:16 768×1360 · 3:4 880×1184 · 4:5 912×1152
+- On varg via fal, not available: painted masks, web grounding, exact width and height
+
+## Prompts
+
+- Edit one thing, keep every other pixel: `Change only the sofa: make it deep emerald-green velvet. Keep the room, the window, the trees, the table, the vase, the light and the camera exactly the same.` Result: $0.03, 12.3 s on varg. Changed pixels stay inside the sofa; on the other two models the trees, rug and plant all moved. Guide: https://varg.ai/how-to/edit-a-photo-without-changing-the-rest
+- Day to night in one line: `Make it night, with the street lamp and the windows lit.` Result: $0.03 on varg. The shutters, bicycle and lemon tree stayed where they were. Guide: https://varg.ai/how-to/edit-a-photo-without-changing-the-rest
+- Your pets, product or cast in one scene: `A cozy holiday card photo: the ginger cat from image 1, the brindle French bulldog puppy from image 2, the lop-eared rabbit from image 3, the golden retriever f…` Result: $0.03 for the card on varg (the five pet photos were $0.02 each in Fast). Guide: https://varg.ai/how-to/combine-reference-images-into-one-ai-image
+- One person, one product, one pet: `The young man from image 1 (same face, copper curls, freckles and mustard knit sweater) wears the white sneakers with the orange stripe from image 2 and walks t…` Result: $0.03, 12.7 s on FLUX 3.1; GPT Image 2.6 kept them too for $0.09. Nano Banana 2.1 was refused by varg's moderation (a false positive). Guide: https://varg.ai/how-to/combine-reference-images-into-one-ai-image
+- Restyle a room from a palette: `Restyle the living room in image 1 with the colours and materials of image 2: hot magenta lacquered walls, a cobalt blue velvet sofa, mustard bouclé cushions, a…` Result: $0.03 on varg. Layout, window, trees and furniture shapes stayed. Guide: https://varg.ai/how-to/combine-reference-images-into-one-ai-image
+- Add a person to a group photo: `Add the man from the second image to the right end of the group in the first image, sitting on the boat with his arm around his friend, laughing. Keep his face,…` Result: $0.03 on varg. He joins with his face, hair and lanyard; the group shifts left a little to make room (24% of the pixels changed). Guide: https://varg.ai/how-to/combine-reference-images-into-one-ai-image
+- A landing page from one line: `Beautiful website design for a coconut milk company.` Result: $0.03 on varg, 16:9. Guide: https://varg.ai/how-to/use-flux-3-1-image
+- A vintage comic cover with every word right: `Aged 1950s horror comic book cover, worn paper, halftone print. Masthead at the top: "MIDNIGHT FEATURE". Issue box top left: "No. 13" and "10¢". A lone night-sh…` Result: $0.03 on varg, 3:4. Every word came out as written. Guide: https://varg.ai/how-to/use-flux-3-1-image
+- Your photo, knitted: `Turn this astrophoto into a chunky hand-knitted wool blanket that carries the same nebula pattern and colours in its stitches, draped over a grey sofa in a cozy…` Result: $0.03 on varg. Guide: https://varg.ai/how-to/use-flux-3-1-image
+- A poster laid out box by box: `Minimalist exhibition poster on warm textured bone paper. Large bold deep-charcoal grotesque headline reading "MONOLITH" <title_1> spans the top, a sculpted flu…` Result: $0.03 on varg, 4:5. All four elements landed inside their boxes. The prompt is BFL's own example; BFL's native box shape is rejected by fal (422). Guide: https://github.com/vargHQ/skills/blob/main/flux-3-1-image/SKILL.md
+- Same prompt, several models: `Vintage travel poster for a ski town, flat screen-print style, three inks (navy #1B2A4A, cream #F3EADB, tomato red #E8492E). A lone skier carving down a steep s…` Result: FLUX 3.1 $0.03 in 6.8 s, Fast $0.02 in 5.6 s, Nano Banana 2.1 $0.05 in 19.3 s, GPT Image 2.6 $0.06 in 8.6 s. All four spelled both lines right. Guide: https://varg.ai/how-to/flux-3-1-vs-nano-banana
+- Stress test: watermelon basketball and a centaur: `Two guys playing basketball with a watermelon, while a centaur hard as a handstand in the background.` Result: Other limits testers found: weaker at anime than at photoreal (@studio_yebisu), "over stylizing" on a charcoal drawing (@rapp_dore_), object counts "a coin flip" (@prompt48), and 5-10 s at 1K in practice, not 3 (@DanBochman, @Frknsrdrgl). Guide: https://varg.ai/how-to/flux-3-1-vs-nano-banana
+
+## Run
+
+- varg MCP: https://mcp.varg.ai/mcp (OAuth, no key); model ids flux_3_1_image, flux_3_1_image_fast
+- Agent skill: npx skills add vargHQ/skills --skill flux-3-1-image --skill varg-ai
+- Model spec: https://varg.ai/models/flux_3_1_image.md
+
+## Guides
+
+- [How to use FLUX 3.1 Image: edits, references and prompts](https://varg.ai/how-to/use-flux-3-1-image)
+- [How to edit a photo with AI without changing the rest](https://varg.ai/how-to/edit-a-photo-without-changing-the-rest)
+- [How to combine reference images into one AI image](https://varg.ai/how-to/combine-reference-images-into-one-ai-image)
+- [Best AI image models in 2026: FLUX 3.1 vs Nano Banana](https://varg.ai/how-to/flux-3-1-vs-nano-banana)
+- [The flux-3-1-image agent skill (calls, sizes, bounding boxes, recipes)](https://github.com/vargHQ/skills/blob/main/flux-3-1-image/SKILL.md)
+- [FLUX 3.1 Image on varg: model spec](https://varg.ai/models/flux_3_1_image.md)
+
+Full list as JSON: https://raw.githubusercontent.com/vargHQ/awesome-flux-3-1-prompts/main/prompts.json
